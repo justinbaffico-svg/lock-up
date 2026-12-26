@@ -85,7 +85,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
 // ---- What to show on top of the picture
 function overlay() {
   const l = story.lock, g = story.goal, here = ready(), due = g && story.t >= g.at && (g.must || save.data.hints); let ring = null, mark = null, edge = 0, name = '', hint = ui.forced;
-  if (l && here && !story.choice) { const p = world.project(l.pos()); if (p.front && Math.abs(p.nx) < 1.05 && Math.abs(p.ny) < 1.05) { ring = { x: p.x, y: p.y, k: l.p, call: due && g.id === 'lock' }; if (!hint && due && g.id === 'lock' && l.near && l.p < .05) hint = l.near; } }
+  if (l && here && !story.choice) { const p = world.project(l.pos()); if (p.front && Math.abs(p.nx) < .93 && Math.abs(p.ny) < .95) { ring = { x: p.x, y: p.y, k: l.p, call: due && g.id === 'lock' }; if (!hint && due && g.id === 'lock' && l.near && l.p < .05) hint = l.near; } }
   if (l && !here && story.holding === 0 && l.p > 0) ring = null;
   if (due && !ring && !P.moving && !story.choice) { if (g.id === 'look') hint ||= g.hint; else { const t = story.things.get(g.id); if (t) { const p = world.project(t.pos()); name = t.name; if (p.front && Math.abs(p.nx) < .94 && Math.abs(p.ny) < .94) mark = { x: p.x, y: p.y, name }; else { const v = t.pos(); edge = wrap(Math.atan2(-(v.x - P.x), -(v.z - P.z)) - P.yaw) > 0 ? -1 : 1; } if (g.hint && !(l && here && g.id === 'lock')) hint ||= g.hint; } } }
   ui.ring(ring); ui.mark(mark); ui.edge(edge, name); ui.showHint(hint); ui.choice(story.choice && !!l, l ? l.p * (l.dir || 1) : 0);

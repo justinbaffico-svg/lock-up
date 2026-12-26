@@ -63,7 +63,8 @@ export function createStory({ world, player: P, audio, ui, save, haunt: H, onEnd
   const caught = T => until(() => T.caught);
   function stepTenant(dt) {
     const T = st.ten; if (!T) return; const c = mid(T), on = world.onScreen(c, .25), p = world.project(c), d = Math.hypot(c.x - P.x, c.z - P.z);
-    T.seen = on && p.front && Math.abs(p.nx) < .72 && Math.abs(p.ny) < 1.0 && lineOfSight(c);
+    const aside = Math.atan2(-(c.x - P.x), -(c.z - P.z)) - P.yaw, inBeam = Math.abs(Math.atan2(Math.sin(aside), Math.cos(aside))) < .30;   // in the torch, not just somewhere on a wide screen
+    T.seen = on && inBeam && p.front && Math.abs(p.nx) < .72 && Math.abs(p.ny) < 1.0 && lineOfSight(c);
     if (T.caught) { if (!world.onScreen(new V3(T.pos.x, 1, T.pos.z), 1.0)) { N[T.shape].visible = false; const f = T.onGone; st.ten = null; f?.(); } return; }
     if (T.seen) { if (!T.met) { T.met = true; if (!T.quiet) audio.seen(T.stage); } T.gaze += dt; } else T.gaze = Math.max(0, T.gaze - dt * .5);
     if (T.gaze >= GAZE) { T.caught = true; S.dim = 0; S.dreadTo = 0; audio.breath(0); audio.settle(); say(T.just || JUST[T.shape], 2.6); T.onCaught?.(); }

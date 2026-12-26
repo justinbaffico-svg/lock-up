@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.wrangler/
+.DS_Store
+.env*
+/shots/
+art/downloads/
+# Working files: large painting sources, renders and internal job sheets
+art/**/*.png
+art/**/*.jpg
+art/**/*.glb
+art/**/*.blend
+art/**/*.exr
+studio/ART*.md
+studio/BUILD.md

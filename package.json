@@ -1,0 +1,15 @@
+{
+  "name": "lock-up",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "phone": "node tools/serve.mjs --lan",
+    "build": "node tools/build.mjs",
+    "preview": "node tools/build.mjs && node tools/serve.mjs --dist",
+    "test": "node tests/rules.mjs && node tests/sound.mjs && node tests/web.mjs && node tests/play.mjs",
+    "deploy": "node tools/build.mjs && npx wrangler@4 deploy"
+  }
+}

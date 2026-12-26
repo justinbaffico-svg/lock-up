@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lock Up</title>
+<meta name="description" content="A short first-person horror game for phones and desktop. You are house-sitting. All you have to do is lock up. The man in the garden does not want you to.">
+<meta name="theme-color" content="#05070b">
+<meta property="og:title" content="Lock Up">
+<meta property="og:description" content="You are house-sitting. All you have to do is lock up. The man in the garden does not want you to.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lockup.baffico.me/">
+<meta property="og:image" content="https://lockup.baffico.me/icons/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preload" href="assets/fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="scene" tabindex="0" aria-label="The house. Drag to look, tap to walk, press and hold to turn a lock."></canvas>
+
+<div id="hud" hidden>
+  <div id="ring" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle class="fill" cx="50" cy="50" r="44" pathLength="100"/></svg></div>
+  <div id="mark" hidden><i></i><span></span></div>
+  <div id="edge" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg><span></span></div>
+  <div id="choice" hidden>
+    <button id="c-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg><b>Lock it</b><small>Hold</small></button>
+    <button id="c-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3h11v18M16 6l-8-2.5V22l8-2M3 21h18"/></svg><b>Open it</b><small>Hold</small></button>
+  </div>
+  <button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+</div>
+<div id="note" role="status" aria-live="polite"><div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><p><b>Mrs Vale (house)</b><time>now</time><span></span></p></div></div>
+<div id="call" hidden><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><b>The house</b><span>is calling</span></div></div>
+<div id="low" aria-live="polite"><p id="hint"></p><p id="caption"></p></div>
+
+<section id="title" class="screen">
+  <div id="poster" aria-hidden="true"></div>
+  <div class="foot">
+    <h1>Lock<br>Up</h1>
+    <p class="tag">You’re house-sitting. All you have to do is lock up.</p>
+    <div class="menu"><button id="begin" disabled>Loading</button><button id="again-from" class="plain" hidden></button></div>
+    <div class="row"><button class="link open-settings">Settings</button><div id="hooks" role="img" aria-label="Endings found: none"><svg viewBox="0 0 120 58" aria-hidden="true"><path class="rail" d="M4 6h112"/><path class="hook" d="M34 6v10a5 5 0 0 1-9 3M94 6v10a5 5 0 0 1-9 3"/><path class="coat one" d="M30 15l-13 6-5 31h9l2-14v18h17V38l2 14h9l-5-31z"/><path class="coat two" d="M90 15l-13 6-5 31h9l2-14v18h17V38l2 14h9l-5-31z"/></svg></div></div>
+  </div>
+</section>
+
+<dialog id="settings" aria-labelledby="s-title">
+  <h2 id="s-title">Settings</h2>
+  <label>Volume <input id="s-volume" type="range" min="0" max="1" step="0.05"></label>
+  <label class="tick"><input id="s-hints" type="checkbox"><span>Hints<small>Show where to go next when you are stuck</small></span></label>
+ <label class="tick"><input id="s-soft" type="checkbox"><span>Reduced scares<small>Sudden moments become slow and quiet</small></span></label>
+  <label class="tick"><input id="s-calm" type="checkbox"><span>Reduced motion<small>No sway, slower light changes, less grain</small></span></label>
+  <details id="s-log"><summary>Messages from Mrs Vale</summary><ol></ol></details>
+  <div class="menu"><button id="s-back">Done</button><button id="s-lock" class="plain">Go back to the last lock</button><button id="s-quit" class="plain">Leave the house</button></div>
+</dialog>
+
+<section id="lost" class="screen" hidden><button id="retry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span><b>Mrs Vale (house)</b><span>Start again?</span></span></button><p class="tip"></p></section>
+<section id="end" class="screen" hidden><h2></h2><p class="line"></p><p class="count"></p><div class="menu"><button id="end-again">Play again</button><button id="end-home" class="plain">Title</button></div></section>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
